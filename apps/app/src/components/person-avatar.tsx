@@ -8,13 +8,13 @@ import { cn } from "@/lib/utils"
 const BoringAvatar =
   (BoringAvatarModule as unknown as { default?: typeof BoringAvatarModule }).default ?? BoringAvatarModule
 
-// Curated heirloom botanical & archival color palettes keyed off personHue.
+// Curated heirloom botanical & archival color palettes tuned for crisp visibility in both light and dark surfaces.
 const HEIRLOOM_PALETTES: string[][] = [
-  ["#1e5c45", "#4c8b6f", "#d7a959", "#e9dec9", "#8c5138"],
-  ["#29524a", "#718f76", "#c68b59", "#efe8d8", "#5b372c"],
-  ["#334e58", "#5b828e", "#d4a359", "#eae5dc", "#9b5044"],
-  ["#3d4f3d", "#748c69", "#cf9d54", "#f0e9d8", "#6f4135"],
-  ["#2c4944", "#567d75", "#c88d55", "#ece4d4", "#7b4355"],
+  ["#257357", "#539A7A", "#E0B463", "#EFE4CF", "#9E5E42"],
+  ["#33685E", "#7CA083", "#D19763", "#F3ECE0", "#7D4E3F"],
+  ["#3E6372", "#6995A3", "#DEB063", "#ECE7DF", "#AC5D50"],
+  ["#4D684D", "#829E76", "#D9A85F", "#F2ECDC", "#885445"],
+  ["#3A625B", "#639087", "#D49B61", "#EFE7D8", "#915366"],
 ]
 
 function paletteFor(id: string): string[] {
@@ -36,8 +36,8 @@ export function PersonAvatar({
   return (
     <Avatar
       className={cn(
-        "size-9 overflow-hidden text-sm ring-1 ring-border/70",
-        person.deceased && "grayscale contrast-95 opacity-80",
+        "size-9 overflow-hidden text-sm shadow-2xs ring-1 ring-black/10 dark:ring-white/18",
+        person.deceased && "grayscale brightness-105 contrast-95 opacity-85 dark:opacity-90",
         className,
       )}
     >

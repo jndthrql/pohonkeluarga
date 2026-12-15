@@ -11,6 +11,7 @@ import { useT } from "@/i18n/context"
 import { eldestFirstIds } from "@/lib/age"
 import { childIds, parentIds, partnerIds } from "@/lib/family"
 import { kinshipFrom, kinshipKey } from "@/lib/kinship"
+import { kinshipBadgeClass } from "@/lib/kinship-badge"
 import { cardNickname, isUnnamed, lifespan, type PersonView } from "@/lib/person"
 import { cn } from "@/lib/utils"
 import type { Family } from "./family"
@@ -110,7 +111,7 @@ export function GenerationDirectory({
         <div>
           <h2 className="font-heading text-xl font-semibold sm:text-2xl">{t("lens.directory")}</h2>
         </div>
-        <InputGroup className="w-full bg-card/90 sm:max-w-xs">
+        <InputGroup className="w-full bg-card sm:max-w-xs dark:bg-sunken">
           <InputGroupAddon>
             <MagnifyingGlass weight="duotone" className="size-4 text-muted-foreground" />
           </InputGroupAddon>
@@ -138,7 +139,7 @@ export function GenerationDirectory({
             <section key={gen} className="flex flex-col gap-3">
               <div className="flex items-center justify-between border-b border-border/75 pb-2">
                 <div className="flex items-baseline gap-2.5">
-                  <span className="font-mono text-xs font-medium text-primary">
+                  <span className="font-mono text-xs font-medium text-brand-ink">
                     G.{String(gen + 1).padStart(2, "0")}
                   </span>
                   <h3 className="font-heading text-lg font-semibold">{t("tree.generation", { n: gen + 1 })}</h3>
@@ -159,8 +160,8 @@ export function GenerationDirectory({
                     <div
                       key={person.id}
                       className={cn(
-                        "flex flex-col justify-between gap-3 rounded-2xl border bg-card/95 p-3.5 shadow-xs transition-all hover:border-primary/40 hover:shadow-sm",
-                        isFocus ? "border-primary/60 ring-2 ring-primary/15" : "border-border/80",
+                        "flex flex-col justify-between gap-3 rounded-2xl border bg-card p-3.5 shadow-xs transition-all hover:border-brand-ink/40 hover:shadow-sm dark:bg-card-elevated dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_8px_24px_-8px_rgba(0,0,0,0.6)]",
+                        isFocus ? "border-brand-ink/70 ring-2 ring-brand-ink/25" : "border-border",
                       )}
                     >
                       <button
@@ -180,7 +181,7 @@ export function GenerationDirectory({
                               {nameOf(person)}
                             </span>
                             {kinLabel && (
-                              <Badge variant="secondary" className="shrink-0 text-[10px]">
+                              <Badge variant="outline" className={cn("shrink-0 text-[10px]", kinshipBadgeClass(k))}>
                                 {kinLabel}
                               </Badge>
                             )}

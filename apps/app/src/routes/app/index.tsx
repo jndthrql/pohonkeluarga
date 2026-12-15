@@ -122,9 +122,9 @@ function TreesPage() {
               <Link
                 to="/app/t/$treeId"
                 params={{ treeId: tree.id }}
-                className="group flex items-center gap-3.5 rounded-2xl border border-border/80 bg-card/95 p-4 shadow-xs transition-all hover:border-primary/40 hover:shadow-md"
+                className="group flex items-center gap-3.5 rounded-2xl border border-border bg-card p-4 shadow-xs transition-all hover:border-brand-ink/45 hover:shadow-md dark:bg-card dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_10px_28px_-10px_rgba(0,0,0,0.65)]"
               >
-                <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/15 transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/12 text-brand-ink ring-1 ring-primary/20 transition-colors group-hover:bg-primary group-hover:text-primary-foreground dark:bg-primary/20">
                   <TreeStructure weight="duotone" className="size-5" />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -137,14 +137,14 @@ function TreesPage() {
                       <span>{t("tree.people").toLowerCase()}</span>
                     </span>
                     <span>·</span>
-                    <Badge variant="secondary" className="h-4 px-1.5 text-[10px]">
+                    <Badge variant="secondary" className="h-4 border border-border/70 px-1.5 text-[10px]">
                       {t(`roles.${tree.role}`)}
                     </Badge>
                   </div>
                 </div>
                 <ArrowRight
                   weight="bold"
-                  className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary"
+                  className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-brand-ink"
                 />
               </Link>
             </motion.div>

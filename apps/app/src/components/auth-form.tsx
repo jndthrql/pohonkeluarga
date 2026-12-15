@@ -68,7 +68,7 @@ export function AuthForm({
           <BrandMark className="size-7" />
           <span className="font-heading text-base font-semibold">{t("meta.app")}</span>
         </Link>
-        <Card className="border-border/80 bg-card/95 shadow-lg shadow-foreground/[0.03] backdrop-blur-sm">
+        <Card className="border-border bg-card shadow-xl shadow-foreground/[0.04] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_24px_60px_-15px_rgba(0,0,0,0.8)]">
           <CardHeader>
             <CardTitle className="font-heading text-xl font-semibold">
               {t(mode === "signup" ? "auth.signUpTitle" : "auth.signInTitle")}

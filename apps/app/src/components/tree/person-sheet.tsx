@@ -25,6 +25,7 @@ import { useT } from "@/i18n/context"
 import { childIds, parentIds, partnerIds, siblingIds } from "@/lib/family"
 import { childrenInOrder, eldestFirstIds } from "@/lib/age"
 import { kinshipFrom, kinshipKey } from "@/lib/kinship"
+import { kinshipBadgeClass } from "@/lib/kinship-badge"
 import { formatPartialDate, todayPartial, yearsBetween } from "@/lib/partial-date"
 import { extraNicknames, isUnnamed, lifespan, type PersonView } from "@/lib/person"
 import type { Family } from "./family"
@@ -106,7 +107,7 @@ export function PersonSheet(props: Props) {
             {(focusKin || age !== null) && (
               <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
                 {focusKin && focusKin !== "self" && (
-                  <Badge variant="default" className="h-5 px-2 text-[11px]">
+                  <Badge variant="outline" className={cn("h-5 px-2 text-[11px]", kinshipBadgeClass(focusKin))}>
                     {t(kinshipKey(focusKin, person.gender))}
                   </Badge>
                 )}

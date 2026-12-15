@@ -82,7 +82,7 @@ export function FamilyInsights({
           <CardHeader className="pb-2">
             <div className="flex items-center justify-between text-muted-foreground">
               <span className="text-xs font-medium">{t("insights.totalPeople")}</span>
-              <UsersThree weight="duotone" className="size-4 text-primary" />
+              <UsersThree weight="duotone" className="size-4 text-brand-ink" />
             </div>
           </CardHeader>
           <CardContent>
@@ -96,7 +96,7 @@ export function FamilyInsights({
           <CardHeader className="pb-2">
             <div className="flex items-center justify-between text-muted-foreground">
               <span className="text-xs font-medium">{t("insights.generations")}</span>
-              <TreeStructure weight="duotone" className="size-4 text-primary" />
+              <TreeStructure weight="duotone" className="size-4 text-brand-ink" />
             </div>
           </CardHeader>
           <CardContent>
@@ -145,7 +145,7 @@ export function FamilyInsights({
         <Card className="border-border/80 bg-card/95">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 font-heading text-base">
-              <CalendarBlank weight="duotone" className="size-4 text-primary" />
+              <CalendarBlank weight="duotone" className="size-4 text-brand-ink" />
               {t("insights.decades")}
             </CardTitle>
           </CardHeader>
@@ -186,7 +186,7 @@ export function FamilyInsights({
               >
                 <PersonAvatar person={stats.eldest.person} className="size-10 shrink-0" />
                 <div className="min-w-0 flex-1">
-                  <div className="text-[11px] font-medium text-primary">{t("insights.eldest")}</div>
+                  <div className="text-[11px] font-medium text-brand-ink">{t("insights.eldest")}</div>
                   <div className="truncate font-medium">{nameOf(stats.eldest.person)}</div>
                   <div className="font-mono text-xs text-muted-foreground tabular-nums">
                     {lifespan(stats.eldest.person)}

@@ -97,7 +97,7 @@ export function QrShareDialog({
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 font-heading text-lg">
-            <QrCode weight="duotone" className="size-5 text-primary" />
+            <QrCode weight="duotone" className="size-5 text-brand-ink" />
             {t("qr.title")}
           </DialogTitle>
           <DialogDescription>{t("shareLinks.ready")}</DialogDescription>

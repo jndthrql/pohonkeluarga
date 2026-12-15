@@ -15,6 +15,7 @@ import { useT } from "@/i18n/context"
 import { setLocale } from "@/i18n/locale"
 import { demoLinks, demoPartnerships, demoPeople } from "@/lib/demo-family"
 import { kinshipFrom, kinshipKey } from "@/lib/kinship"
+import { kinshipBadgeClass } from "@/lib/kinship-badge"
 import { lifespan, type PersonView } from "@/lib/person"
 import { cn } from "@/lib/utils"
 
@@ -85,7 +86,7 @@ function PortalHomePage() {
       <main className="mx-auto flex max-w-6xl flex-col gap-12 px-4 py-10 sm:px-6 sm:py-16">
         <section className="grid items-center gap-10 lg:grid-cols-[1.05fr_1.15fr]">
           <div className="flex flex-col items-start gap-5">
-            <Badge variant="outline" className="gap-1.5 border-primary/30 bg-primary/8 px-3 py-1 text-primary">
+            <Badge variant="outline" className="gap-1.5 border-primary/35 bg-primary/10 px-3 py-1 text-brand-ink dark:border-brand-ink/30 dark:bg-primary/18">
               <ShieldCheck weight="duotone" className="size-3.5" />
               {t("portal.badge")}
             </Badge>
@@ -144,18 +145,18 @@ function PortalHomePage() {
             </div>
           </div>
 
-          <Card className="tree-dots relative overflow-hidden border-border/80 bg-card/85 shadow-xl shadow-foreground/[0.04] backdrop-blur-sm [background-size:22px_22px]">
-            <CardHeader className="border-b border-border/70 bg-card/90 pb-4 backdrop-blur-md">
+          <Card className="overflow-hidden border-border bg-card shadow-xl shadow-foreground/[0.04] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_24px_60px_-15px_rgba(0,0,0,0.8)]">
+            <CardHeader className="border-b border-border/80 bg-card pb-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <CardDescription className="text-[11px] font-medium tracking-wider uppercase text-primary">
+                  <CardDescription className="text-[11px] font-semibold tracking-wider uppercase text-brand-ink">
                     {t("portal.previewLabel")}
                   </CardDescription>
                   <CardTitle className="mt-0.5 font-heading text-lg">
-                    {t("portal.previewFrom")}: <span className="text-primary">{activeSeat.name}</span>
+                    {t("portal.previewFrom")}: <span className="text-brand-ink">{activeSeat.name}</span>
                   </CardTitle>
                 </div>
-                <div className="flex flex-wrap gap-1 rounded-full border border-border/80 bg-background/80 p-1">
+                <div className="flex flex-wrap gap-1 rounded-full border border-border bg-sunken p-1">
                   {PREVIEW_SEATS.map((id) => {
                     const person = family.byId.get(id)!
                     const active = id === seatId
@@ -173,7 +174,7 @@ function PortalHomePage() {
                           <motion.span
                             layoutId="portal-seat-pill"
                             transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                            className="absolute inset-0 rounded-full bg-primary"
+                            className="absolute inset-0 rounded-full bg-primary shadow-xs dark:bg-[linear-gradient(180deg,#19946B_0%,#127554_100%)]"
                           />
                         )}
                         <span className="relative z-10">{person.nicknames[0] ?? person.name.split(" ")[0]}</span>
@@ -184,7 +185,7 @@ function PortalHomePage() {
               </div>
               <p className="mt-1 text-xs text-muted-foreground">{t("portal.seatRole")}</p>
             </CardHeader>
-            <CardContent className="grid grid-cols-1 gap-2.5 p-4 sm:grid-cols-2">
+            <CardContent className="tree-dots grid grid-cols-1 gap-2.5 bg-sunken/85 p-4 [background-size:22px_22px] sm:grid-cols-2">
               {cards.map((person) => {
                 const k = kin.get(person.id)
                 const isSelf = person.id === seatId
@@ -194,23 +195,22 @@ function PortalHomePage() {
                     key={person.id}
                     layout="position"
                     className={cn(
-                      "flex items-center gap-2.5 rounded-xl border bg-card/95 p-2.5 shadow-xs transition-colors",
-                      isSelf ? "border-primary/60 ring-2 ring-primary/20" : "border-border/75",
+                      "flex items-center gap-2.5 rounded-xl border bg-card-elevated p-2.5 shadow-xs transition-all dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_4px_12px_-2px_rgba(0,0,0,0.45)]",
+                      isSelf
+                        ? "border-brand-ink/70 ring-2 ring-brand-ink/25 dark:bg-[linear-gradient(180deg,#182C27_0%,#13221F_100%)]"
+                        : "border-border hover:border-foreground/20",
                     )}
                   >
                     <PersonAvatar person={person} className="size-9 shrink-0" />
                     <div className="min-w-0 flex-1">
-                      <div className="truncate text-[13px] font-semibold leading-tight">{person.name}</div>
+                      <div className="truncate text-[13px] font-semibold leading-tight text-foreground">{person.name}</div>
                       <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-muted-foreground">
                         <span className="font-mono tabular-nums">{lifespan(person)}</span>
                       </div>
                     </div>
                     <Badge
-                      variant={isSelf ? "default" : "secondary"}
-                      className={cn(
-                        "shrink-0 text-[11px]",
-                        !isSelf && "border border-border/60 bg-background/80 text-foreground",
-                      )}
+                      variant="outline"
+                      className={cn("shrink-0 text-[11px]", kinshipBadgeClass(k))}
                     >
                       {label}
                     </Badge>
@@ -222,27 +222,27 @@ function PortalHomePage() {
         </section>
 
         <section className="grid gap-4 md:grid-cols-3">
-          <Card className="border-border/80 bg-card/90 shadow-xs">
+          <Card className="border-border bg-card shadow-xs">
             <CardHeader>
-              <div className="mb-1 inline-flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <div className="mb-1 inline-flex size-9 items-center justify-center rounded-lg bg-primary/12 text-brand-ink ring-1 ring-primary/20 dark:bg-primary/22">
                 <UsersThree weight="duotone" className="size-5" />
               </div>
               <CardTitle className="font-heading text-base">{t("portal.featureKinTitle")}</CardTitle>
               <CardDescription className="text-sm leading-relaxed">{t("portal.featureKinBody")}</CardDescription>
             </CardHeader>
           </Card>
-          <Card className="border-border/80 bg-card/90 shadow-xs">
+          <Card className="border-border bg-card shadow-xs">
             <CardHeader>
-              <div className="mb-1 inline-flex size-9 items-center justify-center rounded-lg bg-gold/15 text-gold-foreground dark:text-gold">
+              <div className="mb-1 inline-flex size-9 items-center justify-center rounded-lg bg-gold/15 text-gold-foreground ring-1 ring-gold/25 dark:text-gold">
                 <GitBranch weight="duotone" className="size-5" />
               </div>
               <CardTitle className="font-heading text-base">{t("portal.featurePathTitle")}</CardTitle>
               <CardDescription className="text-sm leading-relaxed">{t("portal.featurePathBody")}</CardDescription>
             </CardHeader>
           </Card>
-          <Card className="border-border/80 bg-card/90 shadow-xs">
+          <Card className="border-border bg-card shadow-xs">
             <CardHeader>
-              <div className="mb-1 inline-flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <div className="mb-1 inline-flex size-9 items-center justify-center rounded-lg bg-primary/12 text-brand-ink ring-1 ring-primary/20 dark:bg-primary/22">
                 <QrCode weight="duotone" className="size-5" />
               </div>
               <CardTitle className="font-heading text-base">{t("portal.featureShareTitle")}</CardTitle>

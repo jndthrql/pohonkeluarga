@@ -21,7 +21,8 @@ import { Spinner } from "@/components/ui/spinner"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { toast } from "@/components/ui/toast"
 import { useT } from "@/i18n/context"
-import { connectionPath, kinshipFrom, kinshipKey, type Connection } from "@/lib/kinship"
+import { connectionPath, kinshipFrom, kinshipKey, type Connection, type Kin } from "@/lib/kinship"
+import { kinshipBadgeClass } from "@/lib/kinship-badge"
 import { cardNickname, isUnnamed, lifespan, type PersonView } from "@/lib/person"
 import { MAX_ZOOM, MIN_ZOOM, cameraFromView, sameCamera, viewFromCamera, type Camera } from "@/lib/tree-camera"
 import type { TreeView } from "@/lib/tree-view"
@@ -37,6 +38,7 @@ type PersonNodeData = {
   isSelected: boolean
   inActiveChain: boolean
   dimmed: boolean
+  kinKind: Kin | null
   kinLabel: string | null
   nickname: string | null
   years: string
@@ -56,10 +58,10 @@ type FlowNode = FlowPersonNode | FlowGenNode
 
 function PersonCardNode({ data }: NodeProps<FlowPersonNode>) {
   const nameOf = usePersonName()
-  const { person, isFocus, isOtherEnd, isSelected, inActiveChain, dimmed, kinLabel, nickname, years, action, onPress, onHover } =
+  const { person, isFocus, isOtherEnd, isSelected, inActiveChain, dimmed, kinKind, kinLabel, nickname, years, action, onPress, onHover } =
     data
   const highlighted = isFocus || isOtherEnd
-  const subtitle = [nickname && `“${nickname}”`, kinLabel, years].filter(Boolean).join(" · ")
+  const metaText = [nickname && `“${nickname}”`, years].filter(Boolean).join(" · ")
 
   return (
     <div
@@ -76,11 +78,14 @@ function PersonCardNode({ data }: NodeProps<FlowPersonNode>) {
         onClick={() => onPress(person.id)}
         title={nameOf(person)}
         className={cn(
-          "flex size-full items-center gap-2.5 rounded-xl bg-card/95 px-2.5 text-left shadow-xs ring-1 ring-border/90 backdrop-blur-xs transition-all duration-150",
-          "hover:ring-foreground/25 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-          highlighted && "ring-2 ring-primary shadow-md shadow-primary/10 hover:ring-primary",
-          !highlighted && inActiveChain && "ring-2 ring-gold/80 shadow-sm",
-          !highlighted && !inActiveChain && isSelected && "ring-2 ring-foreground/45",
+          "flex size-full items-center gap-2.5 rounded-xl bg-card px-2.5 text-left shadow-xs ring-1 ring-border transition-all duration-150 dark:bg-[linear-gradient(180deg,#1F2736_0%,#171D28_100%)] dark:ring-[#2F394D] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_8px_22px_-6px_rgba(0,0,0,0.7)]",
+          "hover:ring-foreground/30 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring dark:hover:ring-[#43506B]",
+          highlighted &&
+            "ring-2 ring-brand-ink shadow-md shadow-primary/15 hover:ring-brand-ink dark:bg-[linear-gradient(180deg,#162B26_0%,#12211E_100%)] dark:ring-brand-ink dark:shadow-[inset_0_1px_0_rgba(94,234,212,0.22),0_0_0_1px_rgba(94,234,212,0.3),0_10px_28px_-6px_rgba(16,185,129,0.45)]",
+          !highlighted &&
+            inActiveChain &&
+            "ring-2 ring-gold/85 shadow-sm dark:shadow-[0_0_24px_-6px_rgba(245,185,89,0.35)]",
+          !highlighted && !inActiveChain && isSelected && "ring-2 ring-foreground/50 dark:ring-foreground/60",
         )}
       >
         <PersonAvatar person={person} className="size-8 shrink-0 text-xs" />
@@ -93,9 +98,19 @@ function PersonCardNode({ data }: NodeProps<FlowPersonNode>) {
           >
             {nameOf(person)}
           </span>
-          {subtitle && (
-            <span className="mt-0.5 block truncate text-[11px] leading-tight text-muted-foreground">
-              {subtitle}
+          {(kinLabel || metaText) && (
+            <span className="mt-1 flex min-w-0 items-center gap-1 text-[11px] leading-tight text-muted-foreground">
+              {kinLabel && (
+                <span
+                  className={cn(
+                    "inline-flex max-w-[5.75rem] shrink-0 truncate rounded-full border px-1.5 py-0 text-[10px] leading-4 font-medium",
+                    kinshipBadgeClass(kinKind),
+                  )}
+                >
+                  {kinLabel}
+                </span>
+              )}
+              {metaText && <span className="min-w-0 truncate font-mono text-[10.5px] tabular-nums">{metaText}</span>}
             </span>
           )}
         </span>
@@ -118,8 +133,8 @@ function PersonCardNode({ data }: NodeProps<FlowPersonNode>) {
 
 function GenerationBandNode({ data }: NodeProps<FlowGenNode>) {
   return (
-    <div className="pointer-events-none flex items-center gap-1.5 select-none">
-      <span className="font-mono text-[10px] font-semibold text-primary/80">
+    <div className="pointer-events-none flex items-center gap-1.5 rounded-full border border-border/80 bg-card/90 px-2.5 py-0.5 shadow-xs backdrop-blur-sm select-none dark:bg-card-elevated/90">
+      <span className="font-mono text-[10px] font-semibold text-brand-ink">
         G.{String(data.genNumber).padStart(2, "0")}
       </span>
       <span className="font-heading text-xs font-medium text-muted-foreground">{data.label}</span>
@@ -271,16 +286,16 @@ function CanvasController({
       className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex flex-col gap-2 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
     >
       <div className="flex items-end justify-between gap-2">
-        <div className="pointer-events-auto hidden items-center gap-2.5 rounded-full border border-border/80 bg-card/90 px-3 py-1.5 text-[11px] text-muted-foreground shadow-sm backdrop-blur-md md:flex">
+        <div className="pointer-events-auto hidden items-center gap-2.5 rounded-full border border-border bg-card/92 px-3 py-1.5 text-[11px] text-muted-foreground shadow-sm backdrop-blur-md md:flex dark:bg-card-elevated/92 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_12px_32px_-8px_rgba(0,0,0,0.85)]">
           <span className="flex items-center gap-1.5">
             <svg width="16" height="4" aria-hidden>
-              <path d="M1 2H15" stroke="var(--color-primary)" strokeWidth="2" strokeLinecap="round" />
+              <path d="M1 2H15" stroke="var(--lineage)" strokeWidth="2" strokeLinecap="round" />
             </svg>
             {t("relation.biological")}
           </span>
           <span className="flex items-center gap-1.5">
             <svg width="16" height="4" aria-hidden>
-              <path d="M1 2H15" stroke="var(--color-primary)" strokeWidth="2" strokeDasharray="3 3" strokeLinecap="round" />
+              <path d="M1 2H15" stroke="var(--lineage)" strokeWidth="2" strokeDasharray="3 3" strokeLinecap="round" />
             </svg>
             {t("relation.adopted")}
           </span>
@@ -292,7 +307,7 @@ function CanvasController({
 
         {bottomCenterSlot && <div className="pointer-events-auto mx-auto">{bottomCenterSlot}</div>}
 
-        <div className="pointer-events-auto ml-auto flex items-center gap-1 rounded-full border border-border/80 bg-card/90 p-1 shadow-lg shadow-foreground/[0.06] backdrop-blur-md">
+        <div className="pointer-events-auto ml-auto flex items-center gap-1 rounded-full border border-border bg-card/92 p-1 shadow-lg shadow-foreground/[0.06] backdrop-blur-md dark:bg-card-elevated/92 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_12px_32px_-8px_rgba(0,0,0,0.85)]">
           <Tooltip>
             <TooltipTrigger
               render={
@@ -507,6 +522,7 @@ export function TreeCanvas({
           isSelected: id === selectedId,
           inActiveChain: inChain,
           dimmed: Boolean(activeChainIds && !inChain),
+          kinKind: k ?? null,
           kinLabel: display.kinLabels && k && k !== "self" ? t(kinshipKey(k, person.gender)) : null,
           nickname: cardNickname(person),
           years: display.years ? lifespan(person) : "",
@@ -522,16 +538,16 @@ export function TreeCanvas({
 
   const strokeFor = (kind: string, far?: boolean) =>
     kind === "partner"
-      ? { stroke: "var(--color-foreground)", strokeOpacity: activeChainIds ? 0.25 : 0.42, strokeWidth: 1.6 }
+      ? { stroke: "var(--lineage-partner)", strokeOpacity: activeChainIds ? 0.3 : 0.62, strokeWidth: 1.6 }
       : {
-          stroke: "var(--color-primary)",
-          strokeOpacity: activeChainIds ? (far ? 0.22 : 0.45) : far ? 0.4 : 0.78,
+          stroke: "var(--lineage)",
+          strokeOpacity: activeChainIds ? (far ? 0.25 : 0.5) : far ? 0.45 : 0.85,
           strokeWidth: far ? 1.5 : 2.1,
           strokeDasharray: kind === "biological" ? undefined : "5 5",
         }
 
   return (
-    <div ref={containerRef} className="absolute inset-0 overflow-hidden bg-background">
+    <div ref={containerRef} className="absolute inset-0 overflow-hidden bg-canvas">
       {mounted && (
         <ReactFlowProvider>
           <ReactFlow
@@ -560,7 +576,7 @@ export function TreeCanvas({
               variant={BackgroundVariant.Dots}
               gap={22}
               size={1.35}
-              color="color-mix(in oklch, var(--foreground) 18%, transparent)"
+              color="var(--canvas-dot)"
             />
             <ViewportPortal>
               <svg
@@ -577,7 +593,7 @@ export function TreeCanvas({
                 <span
                   key={i}
                   aria-hidden
-                  className="pointer-events-none absolute grid size-5 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-card ring-1 ring-border shadow-2xs"
+                  className="pointer-events-none absolute grid size-5 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-card-elevated ring-1 ring-border shadow-sm"
                   style={{ left: knot.x, top: knot.y }}
                 >
                   <Heart
@@ -597,7 +613,7 @@ export function TreeCanvas({
                 nodeColor={(node) =>
                   node.type === "personCard"
                     ? (node.data as PersonNodeData).isFocus
-                      ? "var(--primary)"
+                      ? "var(--brand-ink)"
                       : "var(--muted-foreground)"
                     : "transparent"
                 }
