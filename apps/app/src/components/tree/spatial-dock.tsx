@@ -24,7 +24,7 @@ export function SpatialDock({
   return (
     <nav
       aria-label="Tree workspace lens"
-      className="pointer-events-auto inline-flex items-center gap-1 rounded-full border border-border bg-card/92 p-1 shadow-lg shadow-foreground/[0.06] backdrop-blur-md dark:bg-card-elevated/92 dark:shadow-[inset_0_1px_0_rgba(255,248,235,0.07),0_12px_32px_-8px_rgba(0,0,0,0.78)]"
+      className="pointer-events-auto inline-flex items-center gap-1 rounded-full border border-border bg-card/92 p-1 shadow-lg shadow-foreground/[0.06] backdrop-blur-md dark:bg-card-elevated/92 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_12px_32px_-8px_rgba(0,0,0,0.88)]"
     >
       {ITEMS.map(({ id, labelKey, Icon }) => {
         const active = lens === id

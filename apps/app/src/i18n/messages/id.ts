@@ -221,7 +221,7 @@ export const id = {
   theme: {
     label: "Tema tampilan",
     light: "Kertas Hangat (Terang)",
-    dark: "Grafit Botani (Gelap)",
+    dark: "Obsidian (Gelap)",
     system: "Ikuti Sistem",
   },
   portal: {

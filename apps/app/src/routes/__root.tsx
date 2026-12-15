@@ -19,7 +19,7 @@ export const Route = createRootRoute({
       { title: "Arsip & Silsilah Keluarga" },
       { name: "robots", content: "noindex" },
       { name: "theme-color", content: "#f6f4ee", media: "(prefers-color-scheme: light)" },
-      { name: "theme-color", content: "#171513", media: "(prefers-color-scheme: dark)" },
+      { name: "theme-color", content: "#0a0a0b", media: "(prefers-color-scheme: dark)" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

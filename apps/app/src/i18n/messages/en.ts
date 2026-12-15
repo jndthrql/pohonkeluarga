@@ -219,7 +219,7 @@ export const en: Messages = {
   theme: {
     label: "Color theme",
     light: "Warm Parchment (Light)",
-    dark: "Botanical Graphite (Dark)",
+    dark: "Obsidian (Dark)",
     system: "Follow System",
   },
   portal: {

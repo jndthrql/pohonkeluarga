@@ -94,7 +94,7 @@ function TreesPage() {
       {trees.length === 0 ? (
         <Empty className="rounded-2xl border border-dashed border-border/80 bg-card/60 py-16 backdrop-blur-sm">
           <EmptyHeader>
-            <EmptyMedia variant="icon" className="bg-primary/10 text-primary">
+            <EmptyMedia variant="icon" className="bg-primary/10 text-brand-ink dark:bg-white/[0.06]">
               <TreeStructure weight="duotone" className="size-6" />
             </EmptyMedia>
             <EmptyTitle className="font-heading text-lg">{t("trees.emptyTitle")}</EmptyTitle>
@@ -122,9 +122,9 @@ function TreesPage() {
               <Link
                 to="/app/t/$treeId"
                 params={{ treeId: tree.id }}
-                className="group flex items-center gap-3.5 rounded-2xl border border-border bg-card p-4 shadow-xs transition-all hover:border-brand-ink/45 hover:shadow-md dark:bg-card dark:shadow-[inset_0_1px_0_rgba(255,248,235,0.06),0_10px_28px_-10px_rgba(0,0,0,0.62)]"
+                className="group flex items-center gap-3.5 rounded-2xl border border-border bg-card p-4 shadow-xs transition-all hover:border-brand-ink/45 hover:shadow-md dark:bg-card dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_10px_28px_-10px_rgba(0,0,0,0.75)]"
               >
-                <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/12 text-brand-ink ring-1 ring-primary/20 transition-colors group-hover:bg-primary group-hover:text-primary-foreground dark:bg-brand-ink/12 dark:ring-brand-ink/22">
+                <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/12 text-brand-ink ring-1 ring-primary/20 transition-colors group-hover:bg-primary group-hover:text-primary-foreground dark:bg-white/[0.05] dark:ring-white/10">
                   <TreeStructure weight="duotone" className="size-5" />
                 </div>
                 <div className="min-w-0 flex-1">

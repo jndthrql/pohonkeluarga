@@ -158,7 +158,7 @@ export function FamilyInsights({
                     initial={{ width: 0 }}
                     animate={{ width: `${Math.round((count / stats.maxDecadeCount) * 100)}%` }}
                     transition={{ type: "spring", stiffness: 280, damping: 28 }}
-                    className="h-full rounded-full bg-primary"
+                    className="h-full rounded-full bg-brand-ink"
                   />
                 </div>
                 <span className="text-right font-mono font-semibold tabular-nums">{count}</span>
