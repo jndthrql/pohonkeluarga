@@ -78,13 +78,13 @@ function PersonCardNode({ data }: NodeProps<FlowPersonNode>) {
         onClick={() => onPress(person.id)}
         title={nameOf(person)}
         className={cn(
-          "flex size-full items-center gap-2.5 rounded-xl bg-card px-2.5 text-left shadow-xs ring-1 ring-border transition-all duration-150 dark:bg-[linear-gradient(180deg,#1F2736_0%,#171D28_100%)] dark:ring-[#2F394D] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_8px_22px_-6px_rgba(0,0,0,0.7)]",
-          "hover:ring-foreground/30 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring dark:hover:ring-[#43506B]",
+          "flex size-full items-center gap-2.5 rounded-xl bg-card px-2.5 text-left shadow-xs ring-1 ring-border transition-all duration-150 dark:bg-[linear-gradient(180deg,#2A2723_0%,#221F1C_100%)] dark:ring-[#3A352E] dark:shadow-[inset_0_1px_0_rgba(255,248,235,0.07),0_8px_22px_-6px_rgba(0,0,0,0.65)]",
+          "hover:ring-foreground/30 hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring dark:hover:ring-[#524B42]",
           highlighted &&
-            "ring-2 ring-brand-ink shadow-md shadow-primary/15 hover:ring-brand-ink dark:bg-[linear-gradient(180deg,#162B26_0%,#12211E_100%)] dark:ring-brand-ink dark:shadow-[inset_0_1px_0_rgba(94,234,212,0.22),0_0_0_1px_rgba(94,234,212,0.3),0_10px_28px_-6px_rgba(16,185,129,0.45)]",
+            "ring-2 ring-brand-ink shadow-md shadow-primary/15 hover:ring-brand-ink dark:bg-[linear-gradient(180deg,#252E27_0%,#1E2520_100%)] dark:ring-brand-ink dark:shadow-[inset_0_1px_0_rgba(151,204,174,0.22),0_0_0_1px_rgba(151,204,174,0.24),0_10px_28px_-6px_rgba(0,0,0,0.7)]",
           !highlighted &&
             inActiveChain &&
-            "ring-2 ring-gold/85 shadow-sm dark:shadow-[0_0_24px_-6px_rgba(245,185,89,0.35)]",
+            "ring-2 ring-gold/85 shadow-sm dark:shadow-[0_0_24px_-6px_rgba(228,185,114,0.32)]",
           !highlighted && !inActiveChain && isSelected && "ring-2 ring-foreground/50 dark:ring-foreground/60",
         )}
       >
@@ -286,7 +286,7 @@ function CanvasController({
       className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex flex-col gap-2 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
     >
       <div className="flex items-end justify-between gap-2">
-        <div className="pointer-events-auto hidden items-center gap-2.5 rounded-full border border-border bg-card/92 px-3 py-1.5 text-[11px] text-muted-foreground shadow-sm backdrop-blur-md md:flex dark:bg-card-elevated/92 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_12px_32px_-8px_rgba(0,0,0,0.85)]">
+        <div className="pointer-events-auto hidden items-center gap-2.5 rounded-full border border-border bg-card/92 px-3 py-1.5 text-[11px] text-muted-foreground shadow-sm backdrop-blur-md md:flex dark:bg-card-elevated/92 dark:shadow-[inset_0_1px_0_rgba(255,248,235,0.07),0_12px_32px_-8px_rgba(0,0,0,0.78)]">
           <span className="flex items-center gap-1.5">
             <svg width="16" height="4" aria-hidden>
               <path d="M1 2H15" stroke="var(--lineage)" strokeWidth="2" strokeLinecap="round" />
@@ -307,7 +307,7 @@ function CanvasController({
 
         {bottomCenterSlot && <div className="pointer-events-auto mx-auto">{bottomCenterSlot}</div>}
 
-        <div className="pointer-events-auto ml-auto flex items-center gap-1 rounded-full border border-border bg-card/92 p-1 shadow-lg shadow-foreground/[0.06] backdrop-blur-md dark:bg-card-elevated/92 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_12px_32px_-8px_rgba(0,0,0,0.85)]">
+        <div className="pointer-events-auto ml-auto flex items-center gap-1 rounded-full border border-border bg-card/92 p-1 shadow-lg shadow-foreground/[0.06] backdrop-blur-md dark:bg-card-elevated/92 dark:shadow-[inset_0_1px_0_rgba(255,248,235,0.07),0_12px_32px_-8px_rgba(0,0,0,0.78)]">
           <Tooltip>
             <TooltipTrigger
               render={

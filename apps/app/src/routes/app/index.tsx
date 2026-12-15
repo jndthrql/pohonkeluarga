@@ -122,9 +122,9 @@ function TreesPage() {
               <Link
                 to="/app/t/$treeId"
                 params={{ treeId: tree.id }}
-                className="group flex items-center gap-3.5 rounded-2xl border border-border bg-card p-4 shadow-xs transition-all hover:border-brand-ink/45 hover:shadow-md dark:bg-card dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_10px_28px_-10px_rgba(0,0,0,0.65)]"
+                className="group flex items-center gap-3.5 rounded-2xl border border-border bg-card p-4 shadow-xs transition-all hover:border-brand-ink/45 hover:shadow-md dark:bg-card dark:shadow-[inset_0_1px_0_rgba(255,248,235,0.06),0_10px_28px_-10px_rgba(0,0,0,0.62)]"
               >
-                <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/12 text-brand-ink ring-1 ring-primary/20 transition-colors group-hover:bg-primary group-hover:text-primary-foreground dark:bg-primary/20">
+                <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/12 text-brand-ink ring-1 ring-primary/20 transition-colors group-hover:bg-primary group-hover:text-primary-foreground dark:bg-brand-ink/12 dark:ring-brand-ink/22">
                   <TreeStructure weight="duotone" className="size-5" />
                 </div>
                 <div className="min-w-0 flex-1">

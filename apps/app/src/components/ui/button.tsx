@@ -9,9 +9,9 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground shadow-xs hover:bg-primary/90 dark:bg-[linear-gradient(180deg,#19946B_0%,#127554_100%)] dark:text-white dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_2px_10px_-2px_rgba(16,185,129,0.38)] dark:hover:brightness-110",
+          "bg-primary text-primary-foreground shadow-xs hover:bg-primary/90 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_2px_10px_-2px_rgba(0,0,0,0.45)] dark:hover:bg-[#93C9AA]",
         outline:
-          "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input/85 dark:bg-card-elevated/85 dark:text-foreground dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] dark:hover:border-input dark:hover:bg-accent",
+          "border-border bg-background hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input/80 dark:bg-card-elevated/80 dark:text-foreground dark:shadow-[inset_0_1px_0_rgba(255,248,235,0.06)] dark:hover:border-input dark:hover:bg-accent",
         secondary:
           "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
         ghost:

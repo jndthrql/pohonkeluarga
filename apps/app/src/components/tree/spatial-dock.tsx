@@ -24,7 +24,7 @@ export function SpatialDock({
   return (
     <nav
       aria-label="Tree workspace lens"
-      className="pointer-events-auto inline-flex items-center gap-1 rounded-full border border-border bg-card/92 p-1 shadow-lg shadow-foreground/[0.06] backdrop-blur-md dark:bg-card-elevated/92 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_12px_32px_-8px_rgba(0,0,0,0.85)]"
+      className="pointer-events-auto inline-flex items-center gap-1 rounded-full border border-border bg-card/92 p-1 shadow-lg shadow-foreground/[0.06] backdrop-blur-md dark:bg-card-elevated/92 dark:shadow-[inset_0_1px_0_rgba(255,248,235,0.07),0_12px_32px_-8px_rgba(0,0,0,0.78)]"
     >
       {ITEMS.map(({ id, labelKey, Icon }) => {
         const active = lens === id
@@ -43,7 +43,7 @@ export function SpatialDock({
               <motion.span
                 layoutId={layoutId}
                 transition={{ type: "spring", stiffness: 450, damping: 34 }}
-                className="absolute inset-0 rounded-full bg-primary shadow-xs dark:bg-[linear-gradient(180deg,#19946B_0%,#127554_100%)]"
+                className="absolute inset-0 rounded-full bg-primary shadow-xs"
               />
             )}
             <Icon weight={active ? "fill" : "duotone"} className="relative z-10 size-4 shrink-0" />

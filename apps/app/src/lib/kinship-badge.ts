@@ -16,16 +16,16 @@ export function kinshipBadgeClass(kin: Kin | null | undefined): string {
     return "border-border/70 bg-secondary/70 text-secondary-foreground"
   }
   if (kin === "self") {
-    return "border-emerald-600/25 bg-emerald-500/12 text-emerald-800 dark:border-emerald-400/40 dark:bg-emerald-400/16 dark:text-emerald-200"
+    return "border-emerald-600/25 bg-emerald-500/12 text-emerald-800 dark:border-[#84BE9D]/38 dark:bg-[#84BE9D]/15 dark:text-[#BCE3CC]"
   }
   if (ANCESTORS.has(kin)) {
-    return "border-amber-600/25 bg-amber-500/12 text-amber-900 dark:border-amber-400/35 dark:bg-amber-400/14 dark:text-amber-200"
+    return "border-amber-600/25 bg-amber-500/12 text-amber-900 dark:border-[#E4B972]/34 dark:bg-[#E4B972]/13 dark:text-[#F2D5A3]"
   }
   if (MARRIAGE_AND_INLAWS.has(kin)) {
-    return "border-rose-600/22 bg-rose-500/10 text-rose-900 dark:border-rose-400/35 dark:bg-rose-400/14 dark:text-rose-200"
+    return "border-rose-600/22 bg-rose-500/10 text-rose-900 dark:border-[#DF8E98]/34 dark:bg-[#DF8E98]/13 dark:text-[#F3BCC3]"
   }
   if (DESCENDANTS.has(kin)) {
-    return "border-teal-600/22 bg-teal-500/10 text-teal-900 dark:border-teal-400/35 dark:bg-teal-400/14 dark:text-teal-200"
+    return "border-teal-600/22 bg-teal-500/10 text-teal-900 dark:border-[#7CB8B2]/34 dark:bg-[#7CB8B2]/13 dark:text-[#B2DFDA]"
   }
-  return "border-sky-600/22 bg-sky-500/10 text-sky-900 dark:border-sky-400/32 dark:bg-sky-400/14 dark:text-sky-200"
+  return "border-sky-600/22 bg-sky-500/10 text-sky-900 dark:border-[#94B0CE]/32 dark:bg-[#94B0CE]/13 dark:text-[#C5D8EC]"
 }

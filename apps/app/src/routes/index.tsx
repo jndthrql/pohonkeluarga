@@ -86,7 +86,7 @@ function PortalHomePage() {
       <main className="mx-auto flex max-w-6xl flex-col gap-12 px-4 py-10 sm:px-6 sm:py-16">
         <section className="grid items-center gap-10 lg:grid-cols-[1.05fr_1.15fr]">
           <div className="flex flex-col items-start gap-5">
-            <Badge variant="outline" className="gap-1.5 border-primary/35 bg-primary/10 px-3 py-1 text-brand-ink dark:border-brand-ink/30 dark:bg-primary/18">
+            <Badge variant="outline" className="gap-1.5 border-primary/35 bg-primary/10 px-3 py-1 text-brand-ink dark:border-brand-ink/30 dark:bg-brand-ink/12">
               <ShieldCheck weight="duotone" className="size-3.5" />
               {t("portal.badge")}
             </Badge>
@@ -145,7 +145,7 @@ function PortalHomePage() {
             </div>
           </div>
 
-          <Card className="overflow-hidden border-border bg-card shadow-xl shadow-foreground/[0.04] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_24px_60px_-15px_rgba(0,0,0,0.8)]">
+          <Card className="overflow-hidden border-border bg-card shadow-xl shadow-foreground/[0.04] dark:shadow-[inset_0_1px_0_rgba(255,248,235,0.07),0_24px_60px_-15px_rgba(0,0,0,0.75)]">
             <CardHeader className="border-b border-border/80 bg-card pb-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
@@ -174,7 +174,7 @@ function PortalHomePage() {
                           <motion.span
                             layoutId="portal-seat-pill"
                             transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                            className="absolute inset-0 rounded-full bg-primary shadow-xs dark:bg-[linear-gradient(180deg,#19946B_0%,#127554_100%)]"
+                            className="absolute inset-0 rounded-full bg-primary shadow-xs"
                           />
                         )}
                         <span className="relative z-10">{person.nicknames[0] ?? person.name.split(" ")[0]}</span>
@@ -195,9 +195,9 @@ function PortalHomePage() {
                     key={person.id}
                     layout="position"
                     className={cn(
-                      "flex items-center gap-2.5 rounded-xl border bg-card-elevated p-2.5 shadow-xs transition-all dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_4px_12px_-2px_rgba(0,0,0,0.45)]",
+                      "flex items-center gap-2.5 rounded-xl border bg-card-elevated p-2.5 shadow-xs transition-all dark:shadow-[inset_0_1px_0_rgba(255,248,235,0.06),0_4px_14px_-2px_rgba(0,0,0,0.45)]",
                       isSelf
-                        ? "border-brand-ink/70 ring-2 ring-brand-ink/25 dark:bg-[linear-gradient(180deg,#182C27_0%,#13221F_100%)]"
+                        ? "border-brand-ink/60 ring-2 ring-brand-ink/20 dark:bg-[linear-gradient(180deg,#252D27_0%,#1F2520_100%)]"
                         : "border-border hover:border-foreground/20",
                     )}
                   >
@@ -224,7 +224,7 @@ function PortalHomePage() {
         <section className="grid gap-4 md:grid-cols-3">
           <Card className="border-border bg-card shadow-xs">
             <CardHeader>
-              <div className="mb-1 inline-flex size-9 items-center justify-center rounded-lg bg-primary/12 text-brand-ink ring-1 ring-primary/20 dark:bg-primary/22">
+              <div className="mb-1 inline-flex size-9 items-center justify-center rounded-lg bg-primary/12 text-brand-ink ring-1 ring-primary/20 dark:bg-brand-ink/12 dark:ring-brand-ink/22">
                 <UsersThree weight="duotone" className="size-5" />
               </div>
               <CardTitle className="font-heading text-base">{t("portal.featureKinTitle")}</CardTitle>
@@ -233,7 +233,7 @@ function PortalHomePage() {
           </Card>
           <Card className="border-border bg-card shadow-xs">
             <CardHeader>
-              <div className="mb-1 inline-flex size-9 items-center justify-center rounded-lg bg-gold/15 text-gold-foreground ring-1 ring-gold/25 dark:text-gold">
+              <div className="mb-1 inline-flex size-9 items-center justify-center rounded-lg bg-gold/15 text-gold-foreground ring-1 ring-gold/25 dark:bg-gold/14 dark:text-gold dark:ring-gold/25">
                 <GitBranch weight="duotone" className="size-5" />
               </div>
               <CardTitle className="font-heading text-base">{t("portal.featurePathTitle")}</CardTitle>
@@ -242,7 +242,7 @@ function PortalHomePage() {
           </Card>
           <Card className="border-border bg-card shadow-xs">
             <CardHeader>
-              <div className="mb-1 inline-flex size-9 items-center justify-center rounded-lg bg-primary/12 text-brand-ink ring-1 ring-primary/20 dark:bg-primary/22">
+              <div className="mb-1 inline-flex size-9 items-center justify-center rounded-lg bg-primary/12 text-brand-ink ring-1 ring-primary/20 dark:bg-brand-ink/12 dark:ring-brand-ink/22">
                 <QrCode weight="duotone" className="size-5" />
               </div>
               <CardTitle className="font-heading text-base">{t("portal.featureShareTitle")}</CardTitle>

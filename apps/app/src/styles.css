@@ -110,50 +110,50 @@
     --sidebar-ring: oklch(0.45 0.098 162);
 }
 
-/* Obsidian & Jewel Emerald (Dark) */
+/* Warm Velvet Charcoal & Botanical Sage (Dark) */
 .dark {
     color-scheme: dark;
-    --canvas: #090B10;
-    --sunken: #0C0F15;
-    --background: #0F131A;
-    --foreground: #F3F6FC;
-    --card: #161B25;
-    --card-elevated: #1D2432;
-    --card-foreground: #F3F6FC;
-    --popover: #1B2230;
-    --popover-foreground: #F3F6FC;
-    --primary: #14805C;
-    --primary-foreground: #F8FAFC;
-    --brand-ink: #5EEAD4;
-    --gold: #F5B959;
-    --gold-foreground: #1A1408;
-    --rose: #FB7185;
-    --secondary: #202837;
-    --secondary-foreground: #E8EEF7;
-    --muted: #1A202C;
-    --muted-foreground: #9BA6B8;
-    --accent: #252E40;
-    --accent-foreground: #F3F6FC;
-    --destructive: #F87171;
-    --border: #273041;
-    --input: #384459;
-    --ring: #34D399;
-    --lineage: #34D399;
-    --lineage-partner: #94A3B8;
-    --canvas-dot: rgba(148, 163, 184, 0.17);
-    --chart-1: #34D399;
-    --chart-2: #F5B959;
-    --chart-3: #FB7185;
-    --chart-4: #38BDF8;
-    --chart-5: #C084FC;
-    --sidebar: #131821;
-    --sidebar-foreground: #F3F6FC;
-    --sidebar-primary: #14805C;
-    --sidebar-primary-foreground: #F8FAFC;
-    --sidebar-accent: #202837;
-    --sidebar-accent-foreground: #F3F6FC;
-    --sidebar-border: #273041;
-    --sidebar-ring: #34D399;
+    --canvas: #11100E;
+    --sunken: #141311;
+    --background: #171513;
+    --foreground: #F4EFE6;
+    --card: #201E1B;
+    --card-elevated: #282521;
+    --card-foreground: #F4EFE6;
+    --popover: #26231F;
+    --popover-foreground: #F4EFE6;
+    --primary: #84BE9D;
+    --primary-foreground: #112018;
+    --brand-ink: #97CCAE;
+    --gold: #E4B972;
+    --gold-foreground: #1C150B;
+    --rose: #DF8E98;
+    --secondary: #2D2924;
+    --secondary-foreground: #ECE5D9;
+    --muted: #24211D;
+    --muted-foreground: #A89F91;
+    --accent: #332F29;
+    --accent-foreground: #F4EFE6;
+    --destructive: #E07A7A;
+    --border: #34302A;
+    --input: #474139;
+    --ring: #84BE9D;
+    --lineage: #84BE9D;
+    --lineage-partner: #A39A8C;
+    --canvas-dot: rgba(236, 226, 208, 0.14);
+    --chart-1: #84BE9D;
+    --chart-2: #E4B972;
+    --chart-3: #DF8E98;
+    --chart-4: #87B3C9;
+    --chart-5: #B89CC9;
+    --sidebar: #1B1916;
+    --sidebar-foreground: #F4EFE6;
+    --sidebar-primary: #84BE9D;
+    --sidebar-primary-foreground: #112018;
+    --sidebar-accent: #2D2924;
+    --sidebar-accent-foreground: #F4EFE6;
+    --sidebar-border: #34302A;
+    --sidebar-ring: #84BE9D;
 }
 
 @layer base {
@@ -182,8 +182,8 @@
   color: oklch(0.38 0.08 var(--hue));
 }
 .dark .person-tint {
-  background: oklch(0.36 0.06 var(--hue));
-  color: oklch(0.92 0.04 var(--hue));
+  background: oklch(0.32 0.045 var(--hue));
+  color: oklch(0.91 0.035 var(--hue));
 }
 
 /* Heirloom archive atmospheric texture & dot field */
@@ -198,12 +198,12 @@
 }
 .dark .heirloom-mesh {
   background-image:
-    radial-gradient(ellipse 75% 42% at 50% -10%, rgba(20, 128, 92, 0.18), rgba(56, 189, 248, 0.05) 48%, transparent 75%),
-    radial-gradient(ellipse 45% 35% at 12% 12%, rgba(52, 211, 153, 0.06), transparent 65%);
+    radial-gradient(ellipse 68% 46% at 16% -6%, rgba(132, 190, 157, 0.11), transparent 62%),
+    radial-gradient(ellipse 58% 42% at 86% 4%, rgba(228, 185, 114, 0.095), transparent 58%);
 }
 
 .dark .heirloom-surface {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 32px -12px rgba(0, 0, 0, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 248, 235, 0.06), 0 12px 32px -12px rgba(0, 0, 0, 0.6);
 }
 
 /* React Flow heirloom overrides */
@@ -230,5 +230,5 @@
   box-shadow: 0 8px 24px -8px oklch(0.18 0.02 70 / 14%);
 }
 .dark .react-flow__minimap {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 32px -8px rgba(0, 0, 0, 0.75);
+  box-shadow: inset 0 1px 0 rgba(255, 248, 235, 0.06), 0 12px 32px -8px rgba(0, 0, 0, 0.72);
 }
