@@ -3,13 +3,25 @@ import { and, count, eq, inArray } from "drizzle-orm"
 import { z } from "zod"
 import { requireTreeRole } from "@/server/access"
 import { getSessionUser, requireUser } from "@/server/auth"
+import { config } from "@/server/config"
 import { getDb } from "@/server/db/client"
-import { parentChild, partnership, person, tree, treeInvite, treeMember } from "@/server/db/schema"
+import { parentChild, partnership, person, tree, treeInvite, treeMember, user } from "@/server/db/schema"
 import { newId } from "@/server/ids"
 
 const treeName = z.string().trim().min(1).max(80)
 
 export const getViewer = createServerFn({ method: "GET" }).handler(async () => getSessionUser())
+
+export const getPortalStatus = createServerFn({ method: "GET" }).handler(async () => {
+  const [viewer, db] = await Promise.all([getSessionUser(), getDb()])
+  const signupMode = config.signup()
+  let bootstrapOpen = signupMode === "open"
+  if (signupMode === "private") {
+    const existing = await db.select({ id: user.id }).from(user).limit(1)
+    bootstrapOpen = existing.length === 0
+  }
+  return { viewer, bootstrapOpen, signupMode }
+})
 
 export const listTrees = createServerFn({ method: "GET" }).handler(async () => {
   const user = await requireUser()

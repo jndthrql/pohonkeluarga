@@ -1,14 +1,20 @@
 import { cn } from "@/lib/utils"
 
-// The mark: one person at the top whose line splits into two smooth curves,
-// the way the tree canvas draws a family. Drawn, not taken from an icon set.
+// Heirloom crest mark: one ancestor crown branching smoothly into three
+// descending leaves, echoing the family lineage tree.
 export function BrandMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden className={cn("size-6 text-primary", className)}>
-      <path d="M12 7.5C12 13 6 12 6 17.5M12 7.5C12 13 18 12 18 17.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-      <circle cx="12" cy="5" r="3" fill="currentColor" />
-      <circle cx="6" cy="19" r="2.5" fill="currentColor" fillOpacity="0.55" />
-      <circle cx="18" cy="19" r="2.5" fill="currentColor" fillOpacity="0.55" />
+      <path
+        d="M12 7.5C12 12.8 6.5 11.8 6.5 17.5M12 7.5C12 12.8 17.5 11.8 17.5 17.5M12 7.5V18"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+      />
+      <circle cx="12" cy="5" r="2.8" fill="var(--color-gold, currentColor)" />
+      <circle cx="6.5" cy="19" r="2.2" fill="currentColor" fillOpacity="0.6" />
+      <circle cx="12" cy="19.5" r="1.9" fill="currentColor" fillOpacity="0.85" />
+      <circle cx="17.5" cy="19" r="2.2" fill="currentColor" fillOpacity="0.6" />
     </svg>
   )
 }

@@ -6,9 +6,9 @@ import { I18nProvider } from "@/i18n/context"
 import { getLocale } from "@/i18n/locale"
 import appCss from "../styles.css?url"
 
-// Sets the dark class before first paint so a dark system never flashes light.
+// Resolves stored theme preference before first paint to avoid flashing.
 // data-cfasync keeps Cloudflare Rocket Loader from deferring it.
-const themeScript = `try{if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}`
+const themeScript = `try{var s=localStorage.getItem("fam-theme");var d=s==="dark"||(s!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);document.documentElement.style.colorScheme=d?"dark":"light"}catch(e){}`
 
 export const Route = createRootRoute({
   loader: async () => ({ locale: await getLocale() }),
@@ -16,11 +16,10 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { title: "Pohon Keluarga" },
-      // The app is behind a login, so search engines get the landing page only.
+      { title: "Arsip & Silsilah Keluarga" },
       { name: "robots", content: "noindex" },
-      { name: "theme-color", content: "#fbfbfb", media: "(prefers-color-scheme: light)" },
-      { name: "theme-color", content: "#090909", media: "(prefers-color-scheme: dark)" },
+      { name: "theme-color", content: "#f6f4ee", media: "(prefers-color-scheme: light)" },
+      { name: "theme-color", content: "#0f1217", media: "(prefers-color-scheme: dark)" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

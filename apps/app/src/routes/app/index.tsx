@@ -1,16 +1,18 @@
 import { useState } from "react"
 import { Link, createFileRoute, useRouter } from "@tanstack/react-router"
-import { ChevronRightIcon, PlusIcon, TreesIcon } from "lucide-react"
+import NumberFlow from "@number-flow/react"
+import { motion } from "motion/react"
+import { ArrowRight, Plus, TreeStructure } from "@phosphor-icons/react/ssr"
+import { DevDataToggle, useDevFixture } from "@/components/dev-data-toggle"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { Item, ItemActions, ItemContent, ItemDescription, ItemGroup, ItemTitle } from "@/components/ui/item"
 import { Spinner } from "@/components/ui/spinner"
 import { toast } from "@/components/ui/toast"
 import { createTree, listTrees } from "@/functions/trees"
-import { DevDataToggle, useDevFixture } from "@/components/dev-data-toggle"
 import { useT } from "@/i18n/context"
 import { errorKey } from "@/lib/error-message"
 
@@ -29,7 +31,7 @@ function NewTreeDialog({ trigger }: { trigger: React.ReactElement }) {
       <DialogTrigger render={trigger} />
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{t("trees.new")}</DialogTitle>
+          <DialogTitle className="font-heading text-lg">{t("trees.new")}</DialogTitle>
         </DialogHeader>
         <form
           className="flex flex-col gap-4"
@@ -72,15 +74,17 @@ function TreesPage() {
   const trees = useDevFixture(loaded, (fixtures, mode) => fixtures.fixtureTrees(mode) as typeof loaded)
   const { t } = useT()
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-col gap-6 px-4 py-8">
+    <main className="heirloom-mesh mx-auto flex w-full max-w-4xl flex-1 flex-col gap-6 px-4 py-10 sm:px-6">
       <DevDataToggle />
       <div className="flex items-center justify-between gap-4">
-        <h1 className="text-lg font-semibold">{t("trees.title")}</h1>
+        <div className="flex flex-col gap-1">
+          <h1 className="font-heading text-2xl font-semibold tracking-tight sm:text-3xl">{t("trees.title")}</h1>
+        </div>
         {trees.length > 0 && (
           <NewTreeDialog
             trigger={
               <Button size="sm">
-                <PlusIcon data-icon="inline-start" />
+                <Plus weight="bold" data-icon="inline-start" />
                 {t("trees.new")}
               </Button>
             }
@@ -88,19 +92,19 @@ function TreesPage() {
         )}
       </div>
       {trees.length === 0 ? (
-        <Empty className="rounded-xl border border-dashed py-16">
+        <Empty className="rounded-2xl border border-dashed border-border/80 bg-card/60 py-16 backdrop-blur-sm">
           <EmptyHeader>
-            <EmptyMedia variant="icon">
-              <TreesIcon />
+            <EmptyMedia variant="icon" className="bg-primary/10 text-primary">
+              <TreeStructure weight="duotone" className="size-6" />
             </EmptyMedia>
-            <EmptyTitle>{t("trees.emptyTitle")}</EmptyTitle>
+            <EmptyTitle className="font-heading text-lg">{t("trees.emptyTitle")}</EmptyTitle>
             <EmptyDescription>{t("trees.emptyBody")}</EmptyDescription>
           </EmptyHeader>
           <EmptyContent>
             <NewTreeDialog
               trigger={
                 <Button>
-                  <PlusIcon data-icon="inline-start" />
+                  <Plus weight="bold" data-icon="inline-start" />
                   {t("trees.new")}
                 </Button>
               }
@@ -108,21 +112,44 @@ function TreesPage() {
           </EmptyContent>
         </Empty>
       ) : (
-        <ItemGroup className="gap-2">
+        <div className="grid gap-3 sm:grid-cols-2">
           {trees.map((tree) => (
-            <Item key={tree.id} variant="outline" className="bg-card" render={<Link to="/app/t/$treeId" params={{ treeId: tree.id }} />}>
-              <ItemContent>
-                <ItemTitle>{tree.name}</ItemTitle>
-                <ItemDescription>
-                  {t("trees.people", { count: tree.people })} · {t(`roles.${tree.role}`)}
-                </ItemDescription>
-              </ItemContent>
-              <ItemActions>
-                <ChevronRightIcon className="size-4 text-muted-foreground" />
-              </ItemActions>
-            </Item>
+            <motion.div
+              key={tree.id}
+              whileHover={{ y: -2 }}
+              transition={{ type: "spring", stiffness: 400, damping: 30 }}
+            >
+              <Link
+                to="/app/t/$treeId"
+                params={{ treeId: tree.id }}
+                className="group flex items-center gap-3.5 rounded-2xl border border-border/80 bg-card/95 p-4 shadow-xs transition-all hover:border-primary/40 hover:shadow-md"
+              >
+                <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/15 transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                  <TreeStructure weight="duotone" className="size-5" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="truncate font-heading text-base font-semibold tracking-tight text-foreground">
+                    {tree.name}
+                  </div>
+                  <div className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
+                    <span className="inline-flex items-center gap-1 font-mono tabular-nums">
+                      <NumberFlow value={tree.people} />
+                      <span>{t("tree.people").toLowerCase()}</span>
+                    </span>
+                    <span>·</span>
+                    <Badge variant="secondary" className="h-4 px-1.5 text-[10px]">
+                      {t(`roles.${tree.role}`)}
+                    </Badge>
+                  </div>
+                </div>
+                <ArrowRight
+                  weight="bold"
+                  className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary"
+                />
+              </Link>
+            </motion.div>
           ))}
-        </ItemGroup>
+        </div>
       )}
     </main>
   )

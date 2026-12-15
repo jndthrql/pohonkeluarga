@@ -1,4 +1,4 @@
-import { useMemo } from "react"
+import { useMemo, useState } from "react"
 import { Link, createFileRoute } from "@tanstack/react-router"
 import { AppHeader } from "@/components/app-header"
 import { BrandMark } from "@/components/brand-mark"
@@ -7,9 +7,12 @@ import { Button } from "@/components/ui/button"
 import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
 import { Empty, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
 import { buildFamily } from "@/components/tree/family"
+import { FamilyInsights } from "@/components/tree/family-insights"
+import { GenerationDirectory } from "@/components/tree/generation-directory"
 import { ConnectionBar, ConnectionPicker } from "@/components/tree/connection-bar"
 import { PersonSearch } from "@/components/tree/person-search"
 import { PersonSheet } from "@/components/tree/person-sheet"
+import { SpatialDock, type TreeLens } from "@/components/tree/spatial-dock"
 import { TreeCanvas } from "@/components/tree/tree-canvas"
 import { compact, useTreeExplorer, validateTreeSearch, type TreeSearch } from "@/components/tree/use-tree-explorer"
 import { ViewSettings } from "@/components/tree/view-settings"
@@ -80,6 +83,7 @@ function SharedTree({ data }: { data: SharedData }) {
   const { focusId, rootId, sides, branch, branchItems, pickBranch, view, setView, viewLoaded, selected, setSelected, camera, centerOn } =
     explorer
   const { withId, connection, connectionKin, connect, closeConnection, picker, setPickerOpen, startConnection } = explorer
+  const [lens, setLens] = useState<TreeLens>("canvas")
 
   return (
     <div className="flex min-h-dvh flex-col bg-background">
@@ -96,34 +100,65 @@ function SharedTree({ data }: { data: SharedData }) {
         actions={focusId && <PersonSearch family={family} disabled={picker.open} onPick={centerOn} />}
       />
       <main className="relative flex min-h-0 flex-1 flex-col">
-        <div className="relative min-h-[calc(100dvh-3.5rem)] flex-1">
+        <div className="relative flex min-h-[calc(100dvh-3.5rem)] flex-1 flex-col">
           {focusId ? (
-            <TreeCanvas
-              family={family}
-              focusId={focusId}
-              rootId={rootId!}
-              sides={sides}
-              connection={connection}
-              display={view}
-              selectedId={selected}
-              camera={camera}
-              onCameraChange={setSearch}
-              ready={viewLoaded}
-              // On a connection every press opens details, so the line stays put.
-              onPress={(id) => (id === focusId || connection ? setSelected(id) : centerOn(id))}
-            >
-              {connection && withId ? (
-                <ConnectionBar
-                  from={family.byId.get(focusId)!}
-                  to={family.byId.get(withId)!}
-                  kin={connectionKin}
-                  onSwap={() => connect(withId, focusId)}
-                  onClose={closeConnection}
+            lens === "canvas" ? (
+              <TreeCanvas
+                family={family}
+                focusId={focusId}
+                rootId={rootId!}
+                sides={sides}
+                connection={connection}
+                display={view}
+                selectedId={selected}
+                camera={camera}
+                onCameraChange={setSearch}
+                ready={viewLoaded}
+                treeName={data.tree.name}
+                bottomCenterSlot={<SpatialDock lens={lens} onChange={setLens} layoutId="share-spatial-dock" />}
+                // On a connection every press opens details, so the line stays put.
+                onPress={(id) => (id === focusId || connection ? setSelected(id) : centerOn(id))}
+              >
+                {connection && withId ? (
+                  <ConnectionBar
+                    from={family.byId.get(focusId)!}
+                    to={family.byId.get(withId)!}
+                    kin={connectionKin}
+                    stepsCount={connection.steps.length}
+                    onSwap={() => connect(withId, focusId)}
+                    onClose={closeConnection}
+                  />
+                ) : (
+                  <ViewSettings view={view} onChange={setView} branches={branchItems} branch={branch!} onBranchChange={pickBranch} />
+                )}
+              </TreeCanvas>
+            ) : lens === "directory" ? (
+              <>
+                <GenerationDirectory
+                  family={family}
+                  focusId={focusId}
+                  onSelect={(id) => setSelected(id)}
+                  onFocus={(id) => {
+                    centerOn(id)
+                    setLens("canvas")
+                  }}
+                  onConnect={(id) => {
+                    connect(focusId, id)
+                    setLens("canvas")
+                  }}
                 />
-              ) : (
-                <ViewSettings view={view} onChange={setView} branches={branchItems} branch={branch!} onBranchChange={pickBranch} />
-              )}
-            </TreeCanvas>
+                <div className="pointer-events-none fixed inset-x-0 bottom-4 z-20 flex justify-center">
+                  <SpatialDock lens={lens} onChange={setLens} layoutId="share-spatial-dock" />
+                </div>
+              </>
+            ) : (
+              <>
+                <FamilyInsights family={family} onSelectPerson={(id) => setSelected(id)} />
+                <div className="pointer-events-none fixed inset-x-0 bottom-4 z-20 flex justify-center">
+                  <SpatialDock lens={lens} onChange={setLens} layoutId="share-spatial-dock" />
+                </div>
+              </>
+            )
           ) : (
             <Empty className="absolute inset-0">
               <EmptyHeader>

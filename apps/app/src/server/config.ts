@@ -28,5 +28,11 @@ export const config = {
   publicUrl: () => required("PUBLIC_URL", "http://localhost:4920"),
   authSecret: () => required("AUTH_SECRET", "dev-only-secret-change-me-dev-only-secret"),
   // "open": anyone can sign up. "invite": only emails with a pending invite.
-  signup: (): "open" | "invite" => (read("SIGNUP") === "invite" ? "invite" : "open"),
+  // "private": first account can register to bootstrap the family archive, then invite-only.
+  signup: (): "open" | "invite" | "private" => {
+    const mode = read("SIGNUP")
+    if (mode === "invite") return "invite"
+    if (mode === "private") return "private"
+    return "open"
+  },
 }

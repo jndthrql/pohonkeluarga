@@ -1,7 +1,8 @@
 import type { ReactNode } from "react"
 import { Link, useRouteContext, useRouter } from "@tanstack/react-router"
-import { CheckIcon, LanguagesIcon, LogOutIcon, SettingsIcon } from "lucide-react"
+import { Check, GearSix, SignOut, Translate } from "@phosphor-icons/react/ssr"
 import { BrandMark } from "@/components/brand-mark"
+import { ThemeToggle } from "@/components/theme-toggle"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import {
@@ -24,29 +25,29 @@ import { initials } from "@/lib/person"
 
 const localeNames = { id: "Bahasa Indonesia", en: "English" } as const
 
-// The app's one top bar: the mark, then whatever the page puts there (a tree
-// name and its actions), then the account menu. A page with its own context
-// passes it in, so a phone never stacks two bars above the content. A page
-// open to visitors without an account (a shared tree) leaves the account
-// menu out and points the mark at the home page.
 export function AppHeader({ title, actions, account = true }: { title?: ReactNode; actions?: ReactNode; account?: boolean }) {
   const { t } = useT()
   return (
-    <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 border-b bg-background/85 px-4 backdrop-blur">
-      <Link to={account ? "/app" : "/"} aria-label={t("meta.app")} className="flex shrink-0 items-center gap-2 text-sm font-semibold">
-        <BrandMark />
-        <span className="hidden sm:inline">{t("meta.app")}</span>
+    <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center gap-2 border-b border-border/80 bg-background/85 px-4 backdrop-blur-md">
+      <Link
+        to={account ? "/app" : "/"}
+        aria-label={t("meta.app")}
+        className="flex shrink-0 items-center gap-2.5 text-sm font-semibold tracking-tight"
+      >
+        <BrandMark className="size-6" />
+        <span className="hidden font-heading text-[15px] font-semibold sm:inline">{t("meta.app")}</span>
       </Link>
       {title && (
         <>
-          <span aria-hidden className="shrink-0 text-sm text-muted-foreground/60">
+          <span aria-hidden className="shrink-0 text-sm text-muted-foreground/50">
             /
           </span>
-          <div className="flex min-w-0 items-center gap-1.5">{title}</div>
+          <div className="flex min-w-0 items-center gap-2">{title}</div>
         </>
       )}
       <div className="ml-auto flex shrink-0 items-center gap-1.5">
         {actions}
+        <ThemeToggle />
         {account && <AccountMenu />}
       </div>
     </header>
@@ -60,7 +61,7 @@ function AccountMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger render={<Button variant="ghost" size="icon" aria-label={viewer.name} className="rounded-full" />}>
-        <Avatar className="size-7">
+        <Avatar className="size-7 ring-1 ring-border">
           <AvatarFallback className="text-xs font-semibold">{initials(viewer.name)}</AvatarFallback>
         </Avatar>
       </DropdownMenuTrigger>
@@ -74,12 +75,12 @@ function AccountMenu() {
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
           <DropdownMenuItem render={<Link to="/app/settings" />}>
-            <SettingsIcon />
+            <GearSix weight="duotone" />
             {t("settings.title")}
           </DropdownMenuItem>
           <DropdownMenuSub>
             <DropdownMenuSubTrigger>
-              <LanguagesIcon />
+              <Translate weight="duotone" />
               {t("settings.language")}
             </DropdownMenuSubTrigger>
             <DropdownMenuSubContent>
@@ -93,7 +94,7 @@ function AccountMenu() {
                     }}
                   >
                     {localeNames[l]}
-                    {l === locale && <CheckIcon className="ml-auto" />}
+                    {l === locale && <Check weight="bold" className="ml-auto" />}
                   </DropdownMenuItem>
                 ))}
               </DropdownMenuGroup>
@@ -109,7 +110,7 @@ function AccountMenu() {
               await router.navigate({ to: "/login", search: { next: "/app" } })
             }}
           >
-            <LogOutIcon />
+            <SignOut weight="duotone" />
             {t("auth.signOut")}
           </DropdownMenuItem>
         </DropdownMenuGroup>

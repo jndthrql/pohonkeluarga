@@ -35,8 +35,14 @@ function createAuth(db: Db, password: PasswordHooks) {
       user: {
         create: {
           before: async (user) => {
-            if (config.signup() === "open") return
-            // Invite-only: the email needs a pending invite to some tree.
+            const mode = config.signup()
+            if (mode === "open") return
+            if (mode === "private") {
+              // Allow the very first account to register freely to bootstrap the private family portal.
+              const existing = await db.select({ id: schema.user.id }).from(schema.user).limit(1)
+              if (existing.length === 0) return
+            }
+            // Invite-only (or private after initial user exists): email needs a pending invite to some tree.
             const invite = await db.query.treeInvite.findFirst({
               where: and(
                 sql`lower(${schema.treeInvite.email}) = ${user.email.toLowerCase()}`,

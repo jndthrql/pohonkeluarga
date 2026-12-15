@@ -15,6 +15,9 @@ const workers = process.env.TARGET === "cloudflare"
 export default defineConfig({
   resolve: { tsconfigPaths: true },
   define: { "import.meta.env.WORKERS": JSON.stringify(workers) },
+  ssr: {
+    noExternal: ["boring-avatars", "@phosphor-icons/react"],
+  },
   // The Workers runtime provides cloudflare:* modules itself.
   build: workers ? { rolldownOptions: { external: [/^cloudflare:/] } } : undefined,
   plugins: [

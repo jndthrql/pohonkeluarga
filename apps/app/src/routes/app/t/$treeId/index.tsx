@@ -1,24 +1,33 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { Link, createFileRoute, useRouter } from "@tanstack/react-router"
-import { CloudOffIcon, PencilIcon, PlusIcon, RotateCwIcon, UsersIcon } from "lucide-react"
+import { CloudOffIcon, PencilIcon, PlusIcon, QrCodeIcon, RotateCwIcon, UsersIcon } from "lucide-react"
 import { AppHeader } from "@/components/app-header"
 import { FormSheet } from "@/components/form-sheet"
 import { usePersonName } from "@/components/person-name"
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
+import { Field, FieldLabel } from "@/components/ui/field"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Spinner } from "@/components/ui/spinner"
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
 import { Empty, EmptyContent, EmptyHeader, EmptyTitle } from "@/components/ui/empty"
 import { toast } from "@/components/ui/toast"
 import { buildFamily } from "@/components/tree/family"
+import { FamilyInsights } from "@/components/tree/family-insights"
+import { GenerationDirectory } from "@/components/tree/generation-directory"
 import { PersonForm, type PersonFormValues } from "@/components/tree/person-form"
 import { PersonSheet, type LinkRef } from "@/components/tree/person-sheet"
 import { LinkForm, type LinkTarget } from "@/components/tree/link-form"
 import { PersonSearch } from "@/components/tree/person-search"
+import { QrShareCard } from "@/components/tree/qr-share-dialog"
 import { ConnectionBar, ConnectionPicker } from "@/components/tree/connection-bar"
 import { RelativeDialog, type RelativeLink, type RelativeType } from "@/components/tree/relative-dialog"
+import { SpatialDock, type TreeLens } from "@/components/tree/spatial-dock"
 import { TreeCanvas } from "@/components/tree/tree-canvas"
 import { ViewSettings } from "@/components/tree/view-settings"
 import { compact, useTreeExplorer, validateTreeSearch, type TreeSearch } from "@/components/tree/use-tree-explorer"
+import { createShareLink } from "@/functions/sharing"
 import {
   addParentLink,
   addUnknownRelatives,
@@ -106,6 +115,7 @@ function TreePage() {
   const [creating, setCreating] = useState(false)
   const [relative, setRelative] = useState<{ type: RelativeType; personId: string } | null>(null)
   const [linkTarget, setLinkTarget] = useState<LinkTarget | null>(null)
+  const [lens, setLens] = useState<TreeLens>("canvas")
 
   async function run<T>(action: () => Promise<T>, success?: string): Promise<{ ok: true; value: T } | { ok: false }> {
     try {
@@ -174,6 +184,7 @@ function TreePage() {
               <UsersIcon data-icon="inline-start" />
               <span className="hidden sm:inline">{t("sharing.title")}</span>
             </Button>
+            {data.role === "owner" && <QuickShareQrButton treeId={treeId} treeName={data.tree.name} />}
             {canEdit && family.people.length > 0 && (
               <Button size="sm" aria-label={t("person.add")} className="max-sm:size-8 max-sm:p-0!" onClick={() => setCreating(true)}>
                 <PlusIcon data-icon="inline-start" />
@@ -186,67 +197,95 @@ function TreePage() {
       <main className="relative flex min-h-0 flex-1 flex-col">
         <DevDataToggle />
         {loaded.stale && <StaleNotice />}
-        <div className="relative min-h-[calc(100dvh-3.5rem)] flex-1">
+        <div className="relative min-h-[calc(100dvh-3.5rem)] flex-1 flex flex-col">
           {focusId ? (
-            <TreeCanvas
-              family={family}
-              focusId={focusId}
-              rootId={rootId!}
-              sides={sides}
-              connection={connection}
-              display={view}
-              selectedId={selected}
-              camera={camera}
-              onCameraChange={setSearch}
-              // The saved view can change the generations drawn, which moves
-              // the cards, so the canvas waits for it before its first spot.
-              ready={viewLoaded}
-              // A press on someone else moves the point of view to them. A
-              // second press on the person in the middle opens their details.
-              // On a connection every press opens details, so the line stays put.
-              onPress={(id) => (id === focusId || connection ? setSelected(id) : centerOn(id))}
-              cardAction={
-                canEdit
-                  ? (id) => (
-                      <Tooltip>
-                        <TooltipTrigger
-                          render={
-                            <Button
-                              variant="outline"
-                              size="icon-xs"
-                              aria-label={t("tree.editPerson", { name: nameOf(family.byId.get(id)!) })}
-                              className="rounded-full bg-card shadow-xs dark:bg-card"
-                              // Opens the form only: the tree stays on whoever is in the middle.
-                              onClick={() => setEditing(family.byId.get(id)!)}
-                            />
-                          }
-                        >
-                          <PencilIcon />
-                        </TooltipTrigger>
-                        <TooltipContent>{t("common.edit")}</TooltipContent>
-                      </Tooltip>
-                    )
-                  : undefined
-              }
-            >
-              {connection && withId ? (
-                <ConnectionBar
-                  from={family.byId.get(focusId)!}
-                  to={family.byId.get(withId)!}
-                  kin={connectionKin}
-                  onSwap={() => connect(withId, focusId)}
-                  onClose={closeConnection}
+            lens === "canvas" ? (
+              <TreeCanvas
+                family={family}
+                focusId={focusId}
+                rootId={rootId!}
+                sides={sides}
+                connection={connection}
+                display={view}
+                selectedId={selected}
+                camera={camera}
+                onCameraChange={setSearch}
+                ready={viewLoaded}
+                treeName={data.tree.name}
+                bottomCenterSlot={<SpatialDock lens={lens} onChange={setLens} layoutId="member-spatial-dock" />}
+                onPress={(id) => (id === focusId || connection ? setSelected(id) : centerOn(id))}
+                cardAction={
+                  canEdit
+                    ? (id) => (
+                        <Tooltip>
+                          <TooltipTrigger
+                            render={
+                              <Button
+                                variant="outline"
+                                size="icon-xs"
+                                aria-label={t("tree.editPerson", { name: nameOf(family.byId.get(id)!) })}
+                                className="rounded-full bg-card shadow-xs dark:bg-card"
+                                onClick={() => setEditing(family.byId.get(id)!)}
+                              />
+                            }
+                          >
+                            <PencilIcon />
+                          </TooltipTrigger>
+                          <TooltipContent>{t("common.edit")}</TooltipContent>
+                        </Tooltip>
+                      )
+                    : undefined
+                }
+              >
+                {connection && withId ? (
+                  <ConnectionBar
+                    from={family.byId.get(focusId)!}
+                    to={family.byId.get(withId)!}
+                    kin={connectionKin}
+                    stepsCount={connection.steps.length}
+                    onSwap={() => connect(withId, focusId)}
+                    onClose={closeConnection}
+                  />
+                ) : (
+                  <ViewSettings
+                    view={view}
+                    onChange={setView}
+                    branches={branchItems}
+                    branch={branch!}
+                    onBranchChange={pickBranch}
+                  />
+                )}
+              </TreeCanvas>
+            ) : lens === "directory" ? (
+              <>
+                <GenerationDirectory
+                  family={family}
+                  focusId={focusId}
+                  onSelect={(id) => setSelected(id)}
+                  onFocus={(id) => {
+                    centerOn(id)
+                    setLens("canvas")
+                  }}
+                  onConnect={(id) => {
+                    connect(focusId, id)
+                    setLens("canvas")
+                  }}
                 />
-              ) : (
-                <ViewSettings
-                  view={view}
-                  onChange={setView}
-                  branches={branchItems}
-                  branch={branch!}
-                  onBranchChange={pickBranch}
+                <div className="pointer-events-none fixed inset-x-0 bottom-4 z-20 flex justify-center">
+                  <SpatialDock lens={lens} onChange={setLens} layoutId="member-spatial-dock" />
+                </div>
+              </>
+            ) : (
+              <>
+                <FamilyInsights
+                  family={family}
+                  onSelectPerson={(id) => setSelected(id)}
                 />
-              )}
-            </TreeCanvas>
+                <div className="pointer-events-none fixed inset-x-0 bottom-4 z-20 flex justify-center">
+                  <SpatialDock lens={lens} onChange={setLens} layoutId="member-spatial-dock" />
+                </div>
+              </>
+            )
           ) : (
             <Empty className="absolute inset-0">
               <EmptyHeader>
@@ -387,6 +426,94 @@ function TreePage() {
         />
       </main>
     </>
+  )
+}
+
+const qrDurations = ["1", "7", "30", "never"] as const
+type QrDuration = (typeof qrDurations)[number]
+
+function QuickShareQrButton({ treeId, treeName }: { treeId: string; treeName: string }) {
+  const { t } = useT()
+  const router = useRouter()
+  const [open, setOpen] = useState(false)
+  const [duration, setDuration] = useState<QrDuration>("30")
+  const [pending, setPending] = useState(false)
+  const [url, setUrl] = useState<string | null>(null)
+  const items = qrDurations.map((value) => ({ value, label: t(`shareLinks.duration.${value}`) }))
+
+  return (
+    <Dialog
+      open={open}
+      onOpenChange={(next) => {
+        setOpen(next)
+        if (!next) setUrl(null)
+      }}
+    >
+      <DialogTrigger
+        render={
+          <Button size="sm" variant="ghost" aria-label={t("qr.button")} className="max-sm:size-8 max-sm:p-0!" />
+        }
+      >
+        <QrCodeIcon data-icon="inline-start" />
+        <span className="hidden sm:inline">{t("qr.button")}</span>
+      </DialogTrigger>
+      <DialogContent className={url ? "sm:max-w-md" : undefined}>
+        <DialogHeader>
+          <DialogTitle className="font-heading text-lg">{url ? t("qr.title") : t("shareLinks.createTitle")}</DialogTitle>
+        </DialogHeader>
+        {url ? (
+          <div className="flex flex-col gap-3">
+            <p className="text-sm text-muted-foreground">{t("shareLinks.ready")}</p>
+            <QrShareCard url={url} treeName={treeName} />
+            <DialogFooter>
+              <Button variant="ghost" onClick={() => setOpen(false)}>
+                {t("common.done")}
+              </Button>
+            </DialogFooter>
+          </div>
+        ) : (
+          <form
+            className="flex flex-col gap-4"
+            onSubmit={async (event) => {
+              event.preventDefault()
+              setPending(true)
+              try {
+                const { token } = await createShareLink({ data: { treeId, duration } })
+                setUrl(`${location.origin}/share/${token}`)
+                await router.invalidate()
+              } catch (error) {
+                toast.error(t(errorKey(error)))
+              } finally {
+                setPending(false)
+              }
+            }}
+          >
+            <p className="text-sm text-muted-foreground">{t("shareLinks.createBody")}</p>
+            <Field>
+              <FieldLabel>{t("shareLinks.expires")}</FieldLabel>
+              <Select items={items} value={duration} onValueChange={(next: string | null) => next && setDuration(next as QrDuration)}>
+                <SelectTrigger aria-label={t("shareLinks.expires")}>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {items.map((item) => (
+                    <SelectItem key={item.value} value={item.value}>
+                      {item.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </Field>
+            <DialogFooter>
+              <Button type="submit" disabled={pending}>
+                {pending && <Spinner data-icon="inline-start" />}
+                {t("qr.createAndQr")}
+              </Button>
+            </DialogFooter>
+          </form>
+        )}
+      </DialogContent>
+    </Dialog>
   )
 }
 

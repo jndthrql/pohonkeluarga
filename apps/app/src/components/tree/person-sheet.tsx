@@ -5,6 +5,7 @@ import { ConfirmDialog } from "@/components/confirm-dialog"
 import { PersonAvatar } from "@/components/person-avatar"
 import { SortableHandle, SortableItem, SortableList } from "@/components/sortable-list"
 import { usePersonName } from "@/components/person-name"
+import { Badge } from "@/components/ui/badge"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Drawer, DrawerContent, DrawerDescription, DrawerHeader, DrawerTitle } from "@/components/ui/drawer"
 import {
@@ -24,7 +25,7 @@ import { useT } from "@/i18n/context"
 import { childIds, parentIds, partnerIds, siblingIds } from "@/lib/family"
 import { childrenInOrder, eldestFirstIds } from "@/lib/age"
 import { kinshipFrom, kinshipKey } from "@/lib/kinship"
-import { formatPartialDate } from "@/lib/partial-date"
+import { formatPartialDate, todayPartial, yearsBetween } from "@/lib/partial-date"
 import { extraNicknames, isUnnamed, lifespan, type PersonView } from "@/lib/person"
 import type { Family } from "./family"
 import type { LinkTarget } from "./link-form"
@@ -84,20 +85,47 @@ export function PersonSheet(props: Props) {
   // The menu and the close button sit side by side in the top corner, the
   // same size and on one line. The drawer closes with a swipe, so it has no
   // close button.
-  const header = (Title: typeof SheetTitle, Description: typeof SheetDescription, close?: ReactNode) =>
-    person && (
-      <div className="flex items-start gap-3">
-        <PersonAvatar person={person} className="size-12 text-sm" />
-        <div className="min-w-0 flex-1 self-center">
-          <Title className="break-words">{nameOf(person)}</Title>
-          <Description>{subtitle || (person.name.trim() || isUnnamed(person) ? t("common.unknown") : t("person.fullNameUnknown"))}</Description>
+  const header = (Title: typeof SheetTitle, Description: typeof SheetDescription, close?: ReactNode) => {
+    const focusKin =
+      person && props.focusId && person.id !== props.focusId
+        ? kinshipFrom(props.family.index, props.family.people, props.focusId).get(person.id)
+        : null
+    const age =
+      person && person.birthDate
+        ? yearsBetween(person.birthDate, person.deceased ? person.deathDate : todayPartial())
+        : null
+    return (
+      person && (
+        <div className="flex items-start gap-3.5">
+          <PersonAvatar person={person} className="size-13 text-sm" />
+          <div className="min-w-0 flex-1 self-center">
+            <Title className="font-heading text-lg leading-snug break-words">{nameOf(person)}</Title>
+            <Description className="font-mono text-xs">
+              {subtitle || (person.name.trim() || isUnnamed(person) ? t("common.unknown") : t("person.fullNameUnknown"))}
+            </Description>
+            {(focusKin || age !== null) && (
+              <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                {focusKin && focusKin !== "self" && (
+                  <Badge variant="default" className="h-5 px-2 text-[11px]">
+                    {t(kinshipKey(focusKin, person.gender))}
+                  </Badge>
+                )}
+                {age !== null && (
+                  <Badge variant="secondary" className="h-5 px-2 font-mono text-[11px] tabular-nums">
+                    {t("person.age", { count: age })}
+                  </Badge>
+                )}
+              </div>
+            )}
+          </div>
+          <div className="-mt-1 -mr-1 flex shrink-0 items-center gap-1">
+            <PersonMenu id={person.id} onDelete={props.canEdit ? () => setConfirmDelete(true) : undefined} />
+            {close}
+          </div>
         </div>
-        <div className="-mt-1 -mr-1 flex shrink-0 items-center gap-1">
-          <PersonMenu id={person.id} onDelete={props.canEdit ? () => setConfirmDelete(true) : undefined} />
-          {close}
-        </div>
-      </div>
+      )
     )
+  }
   const deleteDialog = person && (
     <ConfirmDialog
       open={confirmDelete}

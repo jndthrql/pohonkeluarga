@@ -1,6 +1,8 @@
 import { useState } from "react"
 import { Link, useRouter } from "@tanstack/react-router"
+import { LockKey } from "@phosphor-icons/react/ssr"
 import { BrandMark } from "@/components/brand-mark"
+import { ThemeToggle } from "@/components/theme-toggle"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
@@ -19,13 +21,19 @@ function authErrorKey(code: string | undefined, message: string | undefined): Me
   return "errors.generic"
 }
 
-// Where to go after signing in. Only same-site paths, so a crafted link
-// can't bounce someone to another site.
 export function safeNext(next: unknown): string {
   return typeof next === "string" && next.startsWith("/") && !next.startsWith("//") ? next : "/app"
 }
 
-export function AuthForm({ mode, next }: { mode: "signin" | "signup"; next: string }) {
+export function AuthForm({
+  mode,
+  next,
+  inviteOnly = false,
+}: {
+  mode: "signin" | "signup"
+  next: string
+  inviteOnly?: boolean
+}) {
   const { t } = useT()
   const router = useRouter()
   const [pending, setPending] = useState(false)
@@ -51,15 +59,20 @@ export function AuthForm({ mode, next }: { mode: "signin" | "signup"; next: stri
 
   const other = mode === "signup" ? "/login" : "/signup"
   return (
-    <main className="grid min-h-dvh place-items-center bg-background px-4 py-10">
+    <main className="heirloom-mesh relative grid min-h-dvh place-items-center bg-background px-4 py-10">
+      <div className="absolute top-4 right-4">
+        <ThemeToggle />
+      </div>
       <div className="flex w-full max-w-sm flex-col gap-6">
-        <Link to="/" className="flex items-center gap-2 self-center text-sm font-semibold">
-          <BrandMark />
-          {t("meta.app")}
+        <Link to="/" className="flex items-center gap-2.5 self-center text-sm font-semibold">
+          <BrandMark className="size-7" />
+          <span className="font-heading text-base font-semibold">{t("meta.app")}</span>
         </Link>
-        <Card>
+        <Card className="border-border/80 bg-card/95 shadow-lg shadow-foreground/[0.03] backdrop-blur-sm">
           <CardHeader>
-            <CardTitle>{t(mode === "signup" ? "auth.signUpTitle" : "auth.signInTitle")}</CardTitle>
+            <CardTitle className="font-heading text-xl font-semibold">
+              {t(mode === "signup" ? "auth.signUpTitle" : "auth.signInTitle")}
+            </CardTitle>
           </CardHeader>
           <form
             onSubmit={(event) => {
@@ -69,6 +82,14 @@ export function AuthForm({ mode, next }: { mode: "signin" | "signup"; next: stri
           >
             <CardContent>
               <FieldGroup>
+                {mode === "signup" && inviteOnly && (
+                  <Alert className="border-gold/40 bg-gold/10 text-foreground">
+                    <LockKey weight="duotone" className="size-4 text-gold-foreground dark:text-gold" />
+                    <AlertDescription className="text-xs leading-relaxed">
+                      {t("auth.inviteOnlyNotice")}
+                    </AlertDescription>
+                  </Alert>
+                )}
                 {error && (
                   <Alert variant="destructive">
                     <AlertDescription>{t(error)}</AlertDescription>

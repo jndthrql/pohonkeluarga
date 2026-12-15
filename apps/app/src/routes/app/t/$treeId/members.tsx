@@ -1,7 +1,8 @@
 import { useState } from "react"
 import { Link, createFileRoute, useRouter } from "@tanstack/react-router"
-import { ArrowLeftIcon, CheckIcon, CopyIcon, LinkIcon, UserPlusIcon } from "lucide-react"
+import { ArrowLeftIcon, CheckIcon, CopyIcon, LinkIcon, QrCodeIcon, UserPlusIcon } from "lucide-react"
 import { ConfirmDialog as Confirm } from "@/components/confirm-dialog"
+import { QrShareCard } from "@/components/tree/qr-share-dialog"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -173,7 +174,7 @@ function InviteDialog({ treeId }: { treeId: string }) {
 const durations = ["1", "7", "30", "never"] as const
 type Duration = (typeof durations)[number]
 
-function ShareLinkDialog({ treeId }: { treeId: string }) {
+function ShareLinkDialog({ treeId, treeName }: { treeId: string; treeName: string }) {
   const { t } = useT()
   const router = useRouter()
   const [open, setOpen] = useState(false)
@@ -192,21 +193,21 @@ function ShareLinkDialog({ treeId }: { treeId: string }) {
       <DialogTrigger
         render={
           <Button size="sm" variant="outline">
-            <LinkIcon data-icon="inline-start" />
-            {t("shareLinks.create")}
+            <QrCodeIcon data-icon="inline-start" />
+            {t("qr.createAndQr")}
           </Button>
         }
       />
-      <DialogContent>
+      <DialogContent className={url ? "sm:max-w-md" : undefined}>
         <DialogHeader>
-          <DialogTitle>{t("shareLinks.createTitle")}</DialogTitle>
+          <DialogTitle className="font-heading text-lg">{url ? t("qr.title") : t("shareLinks.createTitle")}</DialogTitle>
         </DialogHeader>
         {url ? (
           <div className="flex flex-col gap-3">
             <p className="text-sm text-muted-foreground">{t("shareLinks.ready")}</p>
-            <CopyLink url={url} />
+            <QrShareCard url={url} treeName={treeName} />
             <DialogFooter>
-              <Button variant="outline" onClick={() => setOpen(false)}>
+              <Button variant="ghost" onClick={() => setOpen(false)}>
                 {t("common.done")}
               </Button>
             </DialogFooter>
@@ -360,7 +361,7 @@ function MembersPage() {
             <CardTitle>{t("shareLinks.title")}</CardTitle>
             <CardDescription>{t("shareLinks.body")}</CardDescription>
             <CardAction>
-              <ShareLinkDialog treeId={treeId} />
+              <ShareLinkDialog treeId={treeId} treeName={data.treeName} />
             </CardAction>
           </CardHeader>
           {data.shareLinks.length > 0 && (
